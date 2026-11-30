@@ -1,0 +1,265 @@
+.page {
+  --green: #1f6b43;
+  --green-dark: #164d31;
+  --cream: #f6f3ea;
+  --ink: #1d2a22;
+  --muted: #55645b;
+  --sun: #f2b84b;
+  min-height: 100vh;
+  background: #fff;
+  color: var(--ink);
+}
+
+.container {
+  width: min(1080px, calc(100% - 40px));
+  margin: 0 auto;
+}
+
+.banner {
+  padding: 10px 20px;
+  background: #20232b;
+  color: #fff;
+  font-size: 0.82rem;
+  text-align: center;
+}
+
+.banner a,
+.footer a {
+  color: #a8c1ff;
+  text-decoration: underline;
+}
+
+.header {
+  background: var(--cream);
+  border-bottom: 1px solid #e5dfcd;
+}
+
+.header .container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 72px;
+  flex-wrap: wrap;
+}
+
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--green-dark);
+  font-family: var(--font-serif);
+  font-size: 1.4rem;
+}
+
+.leaf {
+  color: var(--green);
+}
+
+.header nav {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  font-size: 0.92rem;
+  font-weight: 600;
+}
+
+.navCta {
+  padding: 8px 16px;
+  border-radius: 999px;
+  background: var(--green);
+  color: #fff;
+}
+
+.hero {
+  padding: clamp(64px, 12vw, 130px) 0;
+  background: linear-gradient(135deg, #e8f2e6 0%, var(--cream) 60%, #fbefd2 100%);
+}
+
+.kicker {
+  margin-bottom: 18px;
+  color: var(--green);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.hero h1 {
+  max-width: 640px;
+  margin: 0 0 20px;
+  font-size: clamp(2.8rem, 8vw, 5.4rem);
+}
+
+.hero h1 em {
+  color: var(--green);
+}
+
+.lead {
+  max-width: 520px;
+  margin-bottom: 28px;
+  color: var(--muted);
+  font-size: 1.15rem;
+  line-height: 1.7;
+}
+
+.button {
+  display: inline-block;
+  padding: 16px 28px;
+  border-radius: 999px;
+  background: var(--sun);
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.button:hover {
+  background: #e6a82f;
+}
+
+.section {
+  padding: clamp(56px, 9vw, 96px) 0;
+}
+
+.alt {
+  background: var(--cream);
+}
+
+.section h2 {
+  margin-bottom: 32px;
+  color: var(--green-dark);
+  font-size: clamp(2rem, 5vw, 3rem);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 18px;
+}
+
+.grid3 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 18px;
+  align-items: stretch;
+}
+
+.card {
+  position: relative;
+  padding: 26px;
+  border: 1px solid #e0e6df;
+  border-radius: 14px;
+  background: #fff;
+}
+
+.card h3 {
+  margin-bottom: 8px;
+  color: var(--green-dark);
+  font-size: 1.15rem;
+}
+
+.card p {
+  margin: 0;
+  color: var(--muted);
+  line-height: 1.65;
+}
+
+.featured {
+  border: 2px solid var(--green);
+  box-shadow: 0 14px 36px #1f6b4320;
+}
+
+.badge {
+  position: absolute;
+  top: -12px;
+  left: 22px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: var(--green);
+  color: #fff;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.price {
+  margin: 10px 0 0;
+  color: var(--ink) !important;
+  font-family: var(--font-serif);
+  font-size: 2.8rem;
+  line-height: 1;
+}
+
+.note {
+  margin-bottom: 18px;
+  font-size: 0.88rem;
+}
+
+.card ul {
+  margin: 0;
+  padding-left: 1.1rem;
+  color: var(--muted);
+  line-height: 1.9;
+}
+
+.steps {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 18px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.steps li {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-weight: 600;
+}
+
+.stepNumber {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: var(--green);
+  color: #fff;
+}
+
+.cta {
+  background: var(--green-dark);
+  color: #fff;
+  text-align: center;
+}
+
+.cta h2 {
+  color: #fff;
+}
+
+.cta p {
+  margin: 0 0 10px;
+  font-size: 1.1rem;
+}
+
+.cta .small {
+  color: #bfd8c7;
+  font-size: 0.85rem;
+}
+
+.footer {
+  padding: 24px 0;
+  background: #0f2a1c;
+  color: #bfd8c7;
+  font-size: 0.85rem;
+  text-align: center;
+}
+
+@media (max-width: 560px) {
+  .header nav {
+    gap: 14px;
+    font-size: 0.85rem;
+  }
+}
