@@ -488,16 +488,8 @@ h2 em {
   font-weight: 700;
 }
 
-.project-links a:hover,
-.more-work:hover {
+.project-links a:hover {
   color: var(--accent);
-}
-
-.more-work {
-  display: inline-block;
-  margin-top: 35px;
-  font-size: 0.88rem;
-  font-weight: 700;
 }
 
 .flow {
@@ -553,25 +545,6 @@ h2 em {
   line-height: 1.7;
 }
 
-.subhead {
-  margin: 64px 0 28px;
-}
-
-.subhead h3 {
-  margin-bottom: 8px;
-  font-family: var(--font-serif);
-  font-size: clamp(1.8rem, 3.5vw, 2.4rem);
-  font-weight: 400;
-  letter-spacing: -0.03em;
-}
-
-.subhead p {
-  max-width: 560px;
-  margin: 0;
-  color: var(--muted);
-  line-height: 1.7;
-}
-
 .project-card-cta {
   align-items: flex-start;
   justify-content: center;
@@ -584,6 +557,35 @@ h2 em {
 .project-card-cta:hover {
   border-color: var(--accent);
   background: #fff;
+}
+
+@media (min-width: 851px) {
+  .project-card-cta {
+    grid-column: 1 / -1;
+    flex-direction: row;
+    align-items: center;
+    gap: 28px;
+  }
+
+  .project-card-cta .project-cta-plus {
+    flex: none;
+    margin-bottom: 0;
+  }
+
+  .project-card-cta h3 {
+    margin: 0;
+    white-space: nowrap;
+  }
+
+  .project-card-cta p {
+    flex: 1;
+  }
+
+  .project-card-cta .project-links {
+    margin-top: 0;
+    padding-top: 0;
+    white-space: nowrap;
+  }
 }
 
 .project-cta-plus {

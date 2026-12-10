@@ -49,47 +49,33 @@ const wins = [
   { done: false, text: "Your first win", note: "up next" },
 ];
 
-const projects = [
-  {
-    name: "Mississippi BrewHouse",
-    description:
-      "A place to explore Mississippi breweries, share comments, and keep track of your visits.",
-    tags: "React / Ruby on Rails / PostgreSQL",
-    image: "/images/brewhouse.jpg",
-    alt: "Mississippi BrewHouse home page with friends toasting on a rooftop",
-    github: "https://github.com/tmills5/MississippiBrewHouse",
-    demo: "https://www.youtube.com/watch?v=7QCDnaLYCTQ",
-  },
-  {
-    name: "ParkIt",
-    description:
-      "An application for discovering national parks and finding information for your next adventure.",
-    tags: "React / Ruby on Rails / PostgreSQL",
-    image: "/images/parkit.jpg",
-    alt: "ParkIt national parks application home page",
-    github: "https://github.com/tmills5/parkIt",
-    demo: "https://www.youtube.com/watch?v=eBRX8kT4M68",
-  },
-  {
-    name: "The Fire Sphere",
-    description:
-      "A fire department management application built around schedules, assignments, and time-off requests.",
-    tags: "React / Ruby on Rails / PostgreSQL",
-    image: "/images/fire-sphere.jpg",
-    alt: "The Fire Sphere management application sign-in screen",
-    github: "https://github.com/tmills5/fire-sphere-1",
-  },
-];
-
 const concepts = [
   {
     name: "Magnolia Mowing Co.",
     description:
-      "A concept site for a fictional lawn care business: clear services, flat pricing, and one obvious next step.",
-    tags: "Concept / Next.js",
+      "A lawn care business: clear services, flat pricing, and one obvious next step.",
+    tags: "Local service",
     image: "/images/concept-magnolia.jpg",
     alt: "Magnolia Mowing Co. concept website hero reading 'Your yard, handled.'",
     href: "/concepts/magnolia-mowing/",
+  },
+  {
+    name: "Delta Smoke BBQ",
+    description:
+      "A food truck: a menu people can scan in seconds, a weekly schedule, and an easy catering inquiry.",
+    tags: "Food truck",
+    image: "/images/concept-delta-smoke.jpg",
+    alt: "Delta Smoke BBQ concept website hero reading 'Low, slow, and loud.'",
+    href: "/concepts/delta-smoke-bbq/",
+  },
+  {
+    name: "Heron & Pine Bookkeeping",
+    description:
+      "A small accounting firm: calm and trustworthy, with packages, a simple process, and answers to common questions.",
+    tags: "Professional services",
+    image: "/images/concept-heron-pine.jpg",
+    alt: "Heron & Pine Bookkeeping concept website hero reading 'Books you can stop worrying about.'",
+    href: "/concepts/heron-pine-bookkeeping/",
   },
 ];
 
@@ -234,45 +220,11 @@ export default function Home() {
           <div className="container">
             <div className="section-heading">
               <h2>
-                Things I&apos;ve <em>built</em>
+                Sample <em>work</em>
               </h2>
               <p>
-                A few apps and websites I&apos;ve built from scratch, with code
-                and demos you can poke at.
-              </p>
-            </div>
-            <div className="projects">
-              {projects.map((p, i) => (
-                <article key={p.name} className="project-card">
-                  <div className="project-image">
-                    <Image src={p.image} alt={p.alt} width={1000} height={625} />
-                  </div>
-                  <div className="project-content">
-                    <p className="project-meta">
-                      <span>Project / 0{i + 1}</span>
-                      <span>{p.tags}</span>
-                    </p>
-                    <h3>{p.name}</h3>
-                    <p>{p.description}</p>
-                    <div className="project-links">
-                      <a href={p.github} target="_blank" rel="noreferrer">
-                        View code <span aria-hidden="true">↗</span>
-                      </a>
-                      {p.demo && (
-                        <a href={p.demo} target="_blank" rel="noreferrer">
-                          Watch demo <span aria-hidden="true">↗</span>
-                        </a>
-                      )}
-                    </div>
-                  </div>
-                </article>
-              ))}
-            </div>
-            <div className="subhead">
-              <h3>Concept sites</h3>
-              <p>
-                Sample websites for fictional businesses, built to show how I&apos;d
-                approach yours. Click through, they&apos;re live.
+                Concept sites for fictional businesses, built to show how
+                I&apos;d approach yours. Click through, they&apos;re live.
               </p>
             </div>
             <div className="projects">
@@ -310,14 +262,6 @@ export default function Home() {
                 </span>
               </a>
             </div>
-            <a
-              className="text-link more-work"
-              href="https://github.com/tmills5"
-              target="_blank"
-              rel="noreferrer"
-            >
-              More on GitHub <span aria-hidden="true">↗</span>
-            </a>
           </div>
         </section>
 
