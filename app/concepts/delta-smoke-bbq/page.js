@@ -1,4 +1,5 @@
-import Link from "next/link";
+import ConceptBadge from "../ConceptBadge";
+import TruckStatus from "./TruckStatus";
 import styles from "./page.module.css";
 
 export const metadata = {
@@ -8,130 +9,172 @@ export const metadata = {
   robots: { index: false, follow: false },
 };
 
-const stops = [
-  { day: "Thu", where: "Downtown Square", time: "11am – 2pm" },
-  { day: "Fri", where: "Riverfront Brewery Lot", time: "5pm – 9pm" },
-  { day: "Sat", where: "Farmers Market", time: "9am – 1pm" },
-  { day: "Sun", where: "Closed, we're smoking", time: "Pre-orders only" },
+const plates = [
+  { name: "Pulled pork plate", price: "13", body: "Twelve hours over hickory. Two sides and a slice of white bread (tradition)." },
+  { name: "Brisket sandwich", price: "15", body: "Peppery bark, tender middle, pickles, house sauce." },
+  { name: "Half rack ribs", price: "18", body: "Dry rub, glazed at the end. Fall-off-the-bone is a lie; these have bite." },
+  { name: "Smoked wings (8)", price: "11", body: "Dry rub, finished on the grill. Sauce on the side, like a gentleman." },
 ];
 
-const menu = [
-  {
-    name: "Pulled pork plate",
-    price: "$13",
-    body: "Twelve hours over hickory, two sides, and a slice of white bread (tradition).",
-  },
-  {
-    name: "Brisket sandwich",
-    price: "$15",
-    body: "Peppery bark, tender middle, pickles, and our house sauce.",
-  },
-  {
-    name: "Smoked wings",
-    price: "$11",
-    body: "Dry rub, finished on the grill. Sauce on the side, like a gentleman.",
-  },
-  {
-    name: "Mac & cheese",
-    price: "$5",
-    body: "Three cheeses and a crispy top. Yes, it's a main dish.",
-  },
+const sides = [
+  { name: "Mac & cheese", price: "5" },
+  { name: "Collard greens", price: "4" },
+  { name: "Smoked baked beans", price: "4" },
+  { name: "Slaw", price: "3" },
+  { name: "Banana pudding", price: "5" },
+  { name: "Sweet tea", price: "2" },
 ];
+
+const packs = [
+  { feeds: "10", price: "$140", body: "Pulled pork, 2 sides, rolls, sauce" },
+  { feeds: "25", price: "$325", body: "Pork + brisket, 3 sides, rolls, sauce", pick: true },
+  { feeds: "50", price: "$600", body: "Full spread with dessert and tea" },
+];
+
+const tickerItems = ["Pulled pork", "Brisket", "Ribs", "Wings", "Mac & cheese", "Banana pudding"];
 
 export default function DeltaSmoke() {
   return (
     <div className={styles.page}>
-      <div className={styles.banner}>
-        Concept project for a fictional business, built by{" "}
-        <Link href="/">Make Small Wins</Link>. Menu, times, and contact details
-        are made up.
-      </div>
-
       <header className={styles.header}>
         <div className={styles.container}>
-          <span className={styles.logo}>
-            Delta <span>Smoke</span> BBQ
-          </span>
+          <span className={styles.logo}>Delta Smoke</span>
           <nav aria-label="Concept site">
+            <a href="#where">Find the truck</a>
             <a href="#menu">Menu</a>
-            <a href="#stops">Find us</a>
-            <a href="#catering" className={styles.navCta}>
-              Catering
-            </a>
+            <a href="#catering">Catering</a>
           </nav>
         </div>
       </header>
 
       <main>
         <section className={styles.hero}>
-          <div className={styles.container}>
-            <p className={styles.kicker}>Food truck · Mississippi Delta</p>
+          <div className={`${styles.container} ${styles.heroInner}`}>
+            <p className={styles.tag}>Mississippi Delta · Food truck</p>
             <h1>
-              Low, slow, <em>and loud.</em>
+              <span>Delta</span>
+              <span className={styles.smoke}>Smoke</span>
             </h1>
-            <p className={styles.lead}>
-              Hickory-smoked pork, brisket, and wings, served out of a truck with
+            <p className={styles.heroCopy}>
+              Hickory-smoked pork, brisket, and ribs. Served out of a truck with
               a very strong opinion about sauce.
             </p>
-            <div className={styles.actions}>
-              <a href="#stops" className={styles.button}>
-                Where we&apos;re parked
-              </a>
-              <a href="#menu" className={styles.ghost}>
-                See the menu
-              </a>
+            <a href="#where" className={styles.button}>
+              Where we&apos;re parked
+            </a>
+
+            <svg
+              className={styles.stamp}
+              viewBox="0 0 200 200"
+              aria-hidden="true"
+            >
+              <defs>
+                <path
+                  id="stampCircle"
+                  d="M100,100 m-74,0 a74,74 0 1,1 148,0 a74,74 0 1,1 -148,0"
+                />
+              </defs>
+              <circle cx="100" cy="100" r="96" className={styles.stampRing} />
+              <text className={styles.stampText}>
+                <textPath href="#stampCircle">
+                  HICKORY SMOKED ✦ NO SHORTCUTS ✦ HICKORY SMOKED ✦ NO SHORTCUTS ✦
+                </textPath>
+              </text>
+              <text x="100" y="118" textAnchor="middle" className={styles.stampBig}>
+                BBQ
+              </text>
+            </svg>
+          </div>
+        </section>
+
+        <div className={styles.ticker} aria-hidden="true">
+          <div className={styles.track}>
+            {[0, 1].map((n) => (
+              <span key={n}>
+                {tickerItems.map((t) => (
+                  <b key={`${n}-${t}`}>
+                    {t} <i>✦</i>{" "}
+                  </b>
+                ))}
+              </span>
+            ))}
+          </div>
+        </div>
+
+        <section id="where" className={styles.section}>
+          <div className={styles.container}>
+            <h2>Find the truck</h2>
+            <TruckStatus />
+          </div>
+        </section>
+
+        <section id="menu" className={styles.boardSection}>
+          <div className={styles.container}>
+            <div className={styles.board}>
+              <h2 className={styles.boardTitle}>Today&apos;s board</h2>
+              <div className={styles.boardCols}>
+                <div>
+                  <h3>Plates</h3>
+                  <ul>
+                    {plates.map((p) => (
+                      <li key={p.name}>
+                        <div className={styles.row}>
+                          <span>{p.name}</span>
+                          <span className={styles.leader} aria-hidden="true" />
+                          <span>${p.price}</span>
+                        </div>
+                        <p>{p.body}</p>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+                <div>
+                  <h3>Sides &amp; extras</h3>
+                  <ul>
+                    {sides.map((s) => (
+                      <li key={s.name}>
+                        <div className={styles.row}>
+                          <span>{s.name}</span>
+                          <span className={styles.leader} aria-hidden="true" />
+                          <span>${s.price}</span>
+                        </div>
+                      </li>
+                    ))}
+                  </ul>
+                  <p className={styles.chalkNote}>
+                    Sold out is sold out. Come early, stay for seconds.
+                  </p>
+                </div>
+              </div>
             </div>
           </div>
         </section>
 
-        <section id="menu" className={styles.section}>
-          <div className={styles.container}>
-            <h2>The menu</h2>
-            <ul className={styles.menu}>
-              {menu.map((m) => (
-                <li key={m.name}>
-                  <div className={styles.menuTop}>
-                    <h3>{m.name}</h3>
-                    <span className={styles.dots} aria-hidden="true" />
-                    <span className={styles.price}>{m.price}</span>
-                  </div>
-                  <p>{m.body}</p>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </section>
-
-        <section id="stops" className={`${styles.section} ${styles.alt}`}>
-          <div className={styles.container}>
-            <h2>This week&apos;s stops</h2>
-            <ul className={styles.stops}>
-              {stops.map((s) => (
-                <li key={s.day}>
-                  <span className={styles.day}>{s.day}</span>
-                  <span className={styles.where}>{s.where}</span>
-                  <span className={styles.time}>{s.time}</span>
-                </li>
-              ))}
-            </ul>
-            <p className={styles.small}>
-              On a real site, this list would update itself from a shared
-              calendar, so you never edit the website to change a stop.
-            </p>
-          </div>
-        </section>
-
-        <section id="catering" className={`${styles.section} ${styles.cta}`}>
+        <section id="catering" className={styles.section}>
           <div className={styles.container}>
             <h2>Feeding a crowd?</h2>
-            <p>
-              Graduations, tailgates, weddings, and office lunches. Text{" "}
-              <strong>(555) 010-0456</strong> or email{" "}
-              <strong>eat@deltasmoke.example</strong>
+            <p className={styles.sectionLead}>
+              Graduations, tailgates, weddings, and office lunches. Pick a size,
+              we show up hot.
             </p>
-            <p className={styles.small}>
-              A real site would have a catering request form that lands in your
-              inbox with the date, headcount, and budget already organized.
+            <div className={styles.packs}>
+              {packs.map((p) => (
+                <article
+                  key={p.feeds}
+                  className={`${styles.pack} ${p.pick ? styles.pick : ""}`}
+                >
+                  {p.pick && <span className={styles.sticker}>Crowd favorite</span>}
+                  <p className={styles.feeds}>
+                    Feeds <strong>{p.feeds}</strong>
+                  </p>
+                  <p className={styles.packPrice}>{p.price}</p>
+                  <p className={styles.packBody}>{p.body}</p>
+                </article>
+              ))}
+            </div>
+            <p className={styles.contact}>
+              Text <strong>(555) 010-0456</strong> or email{" "}
+              <strong>eat@deltasmoke.example</strong>
             </p>
           </div>
         </section>
@@ -139,10 +182,11 @@ export default function DeltaSmoke() {
 
       <footer className={styles.footer}>
         <div className={styles.container}>
-          © Delta Smoke BBQ (fictional) · Concept by{" "}
-          <Link href="/">Make Small Wins</Link>
+          © Delta Smoke BBQ (a fictional business). Menu, prices, and contact
+          details are made up.
         </div>
       </footer>
+      <ConceptBadge />
     </div>
   );
 }
