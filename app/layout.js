@@ -17,6 +17,7 @@ const serif = DM_Serif_Display({
 });
 
 export const metadata = {
+  metadataBase: new URL("https://makesmallwins.github.io"),
   title: "Make Small Wins",
   description:
     "Automations, websites, and custom software for small businesses. Less busywork, more small wins.",
@@ -25,6 +26,14 @@ export const metadata = {
     description:
       "Automations, websites, and custom software for small businesses.",
     type: "website",
+    url: "/",
+    siteName: "Make Small Wins",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Make Small Wins",
+    description:
+      "Automations, websites, and custom software for small businesses.",
   },
 };
 
